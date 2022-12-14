@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.rtl.min.css" integrity="sha384-7mQhpDl5nRA5nY9lr8F1st2NbIly/8WqhjTp+0oFxEA/QUuvlbF6M1KXezGBh3Nb" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+</head>
+<body>
+
+
+        <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="list.php">List</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="add.php">Add</a>
+                </li>
+                </ul>
+            </div>  
+        </nav>
+        
+    <div class="container my-5">
+    
+        <div class="display-1 my-2 text-center" >
+               <h1>Add product</h1>
+        </div>  
+        <!-- Form Start -->
+        <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="#product_form">
+      <!-- Sku input  -->
+          <div class="mb-3">
+            <label for="sku" class="form-label">SKU</label>
+            <input type="text" class="form-control" id="sku" aria-describedby="skuDesc" placeholder="Sku" name="sku" required>
+            <div id="skuDesc" class="form-text">Enter unique sku</div>
+          </div>
+      <!-- Name input -->
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name">
+            <div id="nameDesc" class="form-text">Enter product name</div>
+          </div>
+      <!-- Price input -->
+          <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" class="form-control" id="price" aria-describedby="priceDesc" placeholder="Price" name="price">
+            <div id="priceDesc" class="form-text">Enter product price</div>
+          </div>
+      <!-- Switch type -->
+          <div class="mb-3">
+            <label for="productType">Type</label>
+            <select class="form-group" name="productType" id="productType">
+              <option value="dvd" selected>DVD</option>
+              <option value="book">Book</option>
+              <option value="furniture">Furniture</option>
+            </select>
+          </div>
+    <!-- Attributes -->
+          <div class="mb-3" id="attributes" >
+              <label for="size">Size (Mb)</label>
+              <input type="number" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size">
+              <div id="sizeDesc" class="form-text">Enter dvd size</div>
+          </div>
+    
+        <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
+    </form>
+    <!-- Form end -->   
+      <div class="mb-3">
+         <button type="" class="btn btn-secondary" style="float:right;" onclick="location.href = 'list.php';"> Cancel </button>
+      </div>     
+  </div>
+
+  <script src="/js/add.js"></script>      
+</body>
+</html>
+
+<?php
+include 'config.php';
+include 'connect.php';
+
+if(isset($_POST['submit'])){
+  $sku=$_POST['sku'];
+  $name=$_POST['name'];
+  $price=$_POST['price'];
+  $type=$_POST['productType'];
+  switch($type){
+    case "dvd":
+      $attributes=$_POST['size'].' mb';
+      break;
+    case "book":
+      $attributes=$_POST['weight'].' kg';
+      break;
+    case "furniture":
+      $height =  $_POST['height'];
+      $width = $_POST['width'];
+      $length = $_POST['length'];
+      $attributes = $height.'x'.$width.'x'.$length.'cm';
+      break;
+  }
+
+  
+
+  if($sku == '' || $name == '' || $price == ''|| $type ||$attributes == ''){
+    echo ("<div><p style='color:red; margin-left: 70px; margin-top: -45px;'> Something went wrong try again! </p></div>");
+    
+  }
+  
+  
+  $sql = "INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attributes')";
+  
+  $result = mysqli_query($conn,$sql);
+  
+  if($result){
+    header('location:list.php');
+  }
+}
+
+?>
