@@ -1,4 +1,50 @@
-<!DOCTYPE html>
+<?php
+include 'config.php';
+include 'connect.php';
+
+require('validate.php');
+
+if(isset($_POST['submit'])){
+  
+
+  $validation = new Validate($_POST);
+  $errors = $validation->validateForm();
+
+  if(empty($errors)){
+    echo " No errors were found good to input data";
+    $sku = $_POST['sku'];
+    $name = $_POST['name'];
+    $price = $_POST['price'];
+    $type = $_POST['productType'];
+    $attribute;
+    switch($type){
+      case "dvd":
+        $attribute = $_POST['size'] . " mb";
+        break;
+      case "book":
+        $attribute = $_POST['weight'] . " kg";
+        break;
+      case "furniture":
+        $attribute = $_POST['height'] . " x " . $_POST['width'] . " x " . $_POST['length'] . " cm"; 
+    }
+
+    $sql = "INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attribute')";
+    $result = mysqli_query($conn,$sql);
+    if($result)
+    {
+      header('location:list.php');
+    }
+    else
+    {
+      die(mysqli_error($con));
+    }
+  }
+  
+
+}
+?>
+
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -33,41 +79,61 @@
     
         <div class="display-1 my-2 text-center" >
                <h1>Add product</h1>
+        </div>
+        <div class="mb-3" id="#message" style="color: red;">
+          <?php if(!empty($errors)){
+                echo "Check your inputs";
+          } ?>
         </div>  
         <!-- Form Start -->
         <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="#product_form">
       <!-- Sku input  -->
           <div class="mb-3">
             <label for="sku" class="form-label">SKU</label>
-            <input type="text" class="form-control" id="sku" aria-describedby="skuDesc" placeholder="Sku" name="sku" required>
+            <input type="text" class="form-control" id="sku"  aria-describedby="skuDesc" placeholder="Sku" name="sku" value="<?php echo htmlspecialchars($_POST['sku'])  ?? '' ?>">
             <div id="skuDesc" class="form-text">Enter unique sku</div>
+            <div class="error" style="color: red;">
+                <?php echo ($errors['sku'] ?? '' )?>
+            </div>
           </div>
       <!-- Name input -->
           <div class="mb-3">
             <label for="name" class="form-label">Name</label>
-            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name">
+            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_POST['name'])  ?? '' ?>">
             <div id="nameDesc" class="form-text">Enter product name</div>
+            <div class="error" style="color: red;">
+                <?php echo ($errors['name'] ?? '' )?>
+            </div>
           </div>
       <!-- Price input -->
           <div class="mb-3">
             <label for="price" class="form-label">Price</label>
-            <input type="text" class="form-control" id="price" aria-describedby="priceDesc" placeholder="Price" name="price">
+            <input type="text" class="form-control" id="price" value="<?php echo htmlspecialchars($_POST['price'])  ?? '' ?>" aria-describedby="priceDesc" placeholder="Price" name="price">
             <div id="priceDesc" class="form-text">Enter product price</div>
+            <div class="error" style="color: red;">
+                <?php echo ($errors['price'] ?? '' )?>
+            </div>
           </div>
       <!-- Switch type -->
           <div class="mb-3">
             <label for="productType">Type</label>
-            <select class="form-group" name="productType" id="productType">
+            <select class="form-group" name="productType" id="productType" >
               <option value="dvd" selected>DVD</option>
               <option value="book">Book</option>
               <option value="furniture">Furniture</option>
             </select>
+            <div class="error" style="color: red;">
+                <?php echo ($errors['type'] ?? '' )?>
+            </div>
           </div>
     <!-- Attributes -->
           <div class="mb-3" id="attributes" >
               <label for="size">Size (Mb)</label>
-              <input type="number" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size">
+              <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size">
               <div id="sizeDesc" class="form-text">Enter dvd size</div>
+              <div class="error" style="color: red;">
+                <?php echo ($errors['size'] ?? '' )?>
+            </div>
           </div>
     
         <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
@@ -81,46 +147,3 @@
   <script src="/js/add.js"></script>      
 </body>
 </html>
-
-<?php
-include 'config.php';
-include 'connect.php';
-
-if(isset($_POST['submit'])){
-  $sku=$_POST['sku'];
-  $name=$_POST['name'];
-  $price=$_POST['price'];
-  $type=$_POST['productType'];
-  switch($type){
-    case "dvd":
-      $attributes=$_POST['size'].' mb';
-      break;
-    case "book":
-      $attributes=$_POST['weight'].' kg';
-      break;
-    case "furniture":
-      $height =  $_POST['height'];
-      $width = $_POST['width'];
-      $length = $_POST['length'];
-      $attributes = $height.'x'.$width.'x'.$length.'cm';
-      break;
-  }
-
-  
-
-  if($sku == '' || $name == '' || $price == ''|| $type ||$attributes == ''){
-    echo ("<div><p style='color:red; margin-left: 70px; margin-top: -45px;'> Something went wrong try again! </p></div>");
-    
-  }
-  
-  
-  $sql = "INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attributes')";
-  
-  $result = mysqli_query($conn,$sql);
-  
-  if($result){
-    header('location:list.php');
-  }
-}
-
-?>
