@@ -1,17 +1,20 @@
 <?php
-include 'config.php';
-include 'connect.php';
+// include 'config.php';
+// include 'connect.php';
 
 require('validate.php');
+include 'database.php';
 
 if(isset($_POST['submit'])){
   
 
   $validation = new Validate($_POST);
   $errors = $validation->validateForm();
-
+  
+  
   if(empty($errors)){
-    echo " No errors were found good to input data";
+    
+    
     $sku = $_POST['sku'];
     $name = $_POST['name'];
     $price = $_POST['price'];
@@ -27,17 +30,13 @@ if(isset($_POST['submit'])){
       case "furniture":
         $attribute = $_POST['height'] . " x " . $_POST['width'] . " x " . $_POST['length'] . " cm"; 
     }
+    
+    
+    
+    $db = new Database();
+    $db->insert($sku,$name,$price,$type,$attribute);
+    
 
-    $sql = "INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attribute')";
-    $result = mysqli_query($conn,$sql);
-    if($result)
-    {
-      header('location:list.php');
-    }
-    else
-    {
-      die(mysqli_error($con));
-    }
   }
   
 
@@ -90,7 +89,7 @@ if(isset($_POST['submit'])){
       <!-- Sku input  -->
           <div class="mb-3">
             <label for="sku" class="form-label">SKU</label>
-            <input type="text" class="form-control" id="sku"  aria-describedby="skuDesc" placeholder="Sku" name="sku" value="<?php echo htmlspecialchars($_POST['sku'])  ?? '' ?>">
+            <input type="text" class="form-control" id="sku"  aria-describedby="skuDesc" placeholder="Sku" name="sku" value="<?php echo htmlspecialchars($_POST['sku'])  ?? '' ?>" autocomplete="off">
             <div id="skuDesc" class="form-text">Enter unique sku</div>
             <div class="error" style="color: red;">
                 <?php echo ($errors['sku'] ?? '' )?>
@@ -99,7 +98,7 @@ if(isset($_POST['submit'])){
       <!-- Name input -->
           <div class="mb-3">
             <label for="name" class="form-label">Name</label>
-            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_POST['name'])  ?? '' ?>">
+            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_POST['name'])  ?? '' ?>" autocomplete="off">
             <div id="nameDesc" class="form-text">Enter product name</div>
             <div class="error" style="color: red;">
                 <?php echo ($errors['name'] ?? '' )?>
@@ -108,7 +107,7 @@ if(isset($_POST['submit'])){
       <!-- Price input -->
           <div class="mb-3">
             <label for="price" class="form-label">Price</label>
-            <input type="text" class="form-control" id="price" value="<?php echo htmlspecialchars($_POST['price'])  ?? '' ?>" aria-describedby="priceDesc" placeholder="Price" name="price">
+            <input type="text" class="form-control" id="price" value="<?php echo htmlspecialchars($_POST['price'])  ?? '' ?>" aria-describedby="priceDesc" placeholder="Price" name="price" autocomplete="off">
             <div id="priceDesc" class="form-text">Enter product price</div>
             <div class="error" style="color: red;">
                 <?php echo ($errors['price'] ?? '' )?>
@@ -128,16 +127,25 @@ if(isset($_POST['submit'])){
           </div>
     <!-- Attributes -->
           <div class="mb-3" id="attributes" >
-              <label for="size">Size (Mb)</label>
-              <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size">
+              <label for="size" >Size (Mb)</label>
+              <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size" autocomplete="off" value="">
               <div id="sizeDesc" class="form-text">Enter dvd size</div>
-              <div class="error" style="color: red;">
-                <?php echo ($errors['size'] ?? '' )?>
-            </div>
           </div>
-    
+
+          <div class="error" style="color: red;">
+              <?php echo ($errors['size'] ?? '' )?>
+              <?php echo ($errors['weight'] ?? '' )?>
+              <?php echo ($errors['height'] ?? '' )?>
+              <?php echo ($errors['width'] ?? '' )?>
+              <?php echo ($errors['length'] ?? '' )?>
+          </div>
         <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
     </form>
+
+          
+      
+      
+
     <!-- Form end -->   
       <div class="mb-3">
          <button type="" class="btn btn-secondary" style="float:right;" onclick="location.href = 'list.php';"> Cancel </button>
@@ -145,5 +153,6 @@ if(isset($_POST['submit'])){
   </div>
 
   <script src="/js/add.js"></script>      
+  
 </body>
 </html>

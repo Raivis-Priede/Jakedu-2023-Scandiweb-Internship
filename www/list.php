@@ -1,6 +1,6 @@
 <?php
 
-include 'connect.php';
+//include 'connect.php';
 ?>
 
 <!DOCTYPE html>
@@ -41,47 +41,12 @@ include 'connect.php';
     <form action="delete.php" method="POST" id="form">
 
 
-    <div class="card-group">
+    <div class="row row-cols-1 row-cols-md-5 g-4">
 
   <?php
-    
-  $sql="SELECT * from `products`";
-  $result = mysqli_query($conn,$sql);
-  if($result){
-    while($row = mysqli_fetch_assoc($result)){
-        $sku = $row['sku'];
-        $name = $row['name'];
-        $price = $row['price'];
-        $type = $row['type'];
-        $attributes = $row['attributes'];
-        
-        $data = 
-        
-        '
-        <form>
-             <div class="card" style="height:270px; width:200px;">
-                <div class="card-body text-center">
-
-                    <div class ="form-check-inline" style ="float:left;">
-                        <label class = "form-check-label">
-                            <input type="checkbox" class="form-check-input"  name="selected[]" value = '.$sku.'> 
-                        </label>
-                    </div> 
-                    <br>
-                    <h5 class="card-title">'.$sku.'</h5>
-                    <p class="card-text">'.$name.'</p>
-                    <p class="card-text">'.$price.'$</p>
-                    <p class="card-text">'.$type.'</p>
-                    <p class="card-text">'.$attributes.'</p>
-                 </div>
-            </div>
-       ';
-
-      echo $data;
-      
-    }
-  }
-  
+    require('database.php');
+    $db = new Database();
+    $db->display();
   ?>
            </div>
            </form>

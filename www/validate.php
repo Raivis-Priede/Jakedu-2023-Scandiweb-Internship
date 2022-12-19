@@ -3,7 +3,6 @@
 class Validate
 {
     private $data;
-    
     private $errors = [];
     private static $fields = ['sku','name','price','productType'];
 
@@ -34,6 +33,21 @@ class Validate
     private function validateSku()
     {
         $val = trim($this->data['sku']);
+        include 'config.php';
+        include 'connect.php';
+
+        $sql = "SELECT sku FROM `products`";
+        $result = mysqli_query($conn,$sql);
+        if($result){
+
+            while($row = mysqli_fetch_assoc($result)){
+                $sku = $row['sku'];
+                if($sku == $val)
+                {
+                    $this->addError('sku',"SKU already exists");
+                }
+            }
+        }
 
         if(empty($val)){
             $this->addError('sku','SKU cannot be empty');
@@ -41,6 +55,7 @@ class Validate
             if(!preg_match('/^[a-zA-Z0-9]{4,12}$/', $val)){
                 $this->addError('sku',"SKU must be 4 - 12 chars & alphanumeric");
             }
+
         }
     }
     //validate name
@@ -86,10 +101,10 @@ class Validate
             $val = trim($this->data['size']);
 
         if(empty($val)){
-            $this->addError('size','Attribute cannot be empty');
+            $this->addError('size','Size cannot be empty');
         } else{
             if(!preg_match('/^[0-9]{1,30}$/', $val)){
-                $this->addError('size',"Attribute must be numeric");
+                $this->addError('size',"Size must be numeric");
             }
         }
         }
@@ -112,24 +127,24 @@ class Validate
             $val3 = trim($this->data['length']);
 
         if(empty($val1)){
-            $this->addError('height','Attribute cannot be empty');
+            $this->addError('height','Height cannot be empty');
         } else{
             if(!preg_match('/^[0-9]{1,30}$/', $val1)){
-                $this->addError('height',"Attribute must be numeric");
+                $this->addError('height',"Height must be numeric");
             }
         }
         if(empty($val2)){
-            $this->addError('width','Attribute cannot be empty');
+            $this->addError('width','Width cannot be empty');
         } else{
             if(!preg_match('/^[0-9]{1,30}$/', $val2)){
-                $this->addError('width',"Attribute must be numeric");
+                $this->addError('width',"Width must be numeric");
             }
         }
         if(empty($val3)){
-            $this->addError('length','Attribute cannot be empty');
+            $this->addError('length','Length cannot be empty');
         } else{
             if(!preg_match('/^[0-9]{1,30}$/', $val3)){
-                $this->addError('length',"Attribute must be numeric");
+                $this->addError('length',"Length must be numeric");
             }
         }
 

@@ -11,9 +11,15 @@ if(isset($_POST['btn_delete'])){
 
     $extract_sku = implode(', ', $all_sku);
     
-    $sql = "DELETE FROM `products`where sku IN($extract_sku)";
+    
 
-    $result = mysqli_query($conn, $sql);
+    foreach($all_sku as $val)
+    {
+        $sql = "DELETE FROM `products`where sku = '$val'";
+        $result = mysqli_query($conn, $sql);
+    }
+
+    
     if($result){
         header('location:list.php');
     }
