@@ -4,7 +4,7 @@ $(document).ready(function(){
             case "dvd":
                 $('#attributes').html(`
                 <label for="size">Size (Mb)</label>
-                <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc" placeholder="Size" autocomplete="off" value="null"> 
+                <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc" placeholder="Size" autocomplete="off" value=""> 
                 <div id="sizeDesc" class="form-text">Enter dvd size</div>
                 
                 `);
@@ -13,7 +13,7 @@ $(document).ready(function(){
             case "book":
                 $('#attributes').html(`
                 <label for="weight">weight (Kg)</label>
-                <input type="text" class="form-control" name="weight" id="weight" aria-describedby="weightDesc" placeholder="Weight" autocomplete="off" value="null">
+                <input type="text" class="form-control" name="weight" id="weight" aria-describedby="weightDesc" placeholder="Weight" autocomplete="off" value="">
                 <div id="weightDesc" class="form-text">Enter books weight</div>
                 
                 `);
