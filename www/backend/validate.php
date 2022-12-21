@@ -97,7 +97,7 @@ class Validate
     private function validateAttributes()
     {   
         if($this->data['productType'] == 'dvd'){
-            //echo "you have dvd selected";
+
             $val = trim($this->data['size']);
 
         if(empty($val)){
@@ -109,7 +109,7 @@ class Validate
         }
         }
         elseif($this->data['productType'] == 'book'){
-            //echo "you have book selected";
+
             $val = trim($this->data['weight']);
 
         if(empty($val)){
@@ -121,7 +121,7 @@ class Validate
         }
         }
         elseif($this->data['productType'] == 'furniture'){
-            //echo "YOu have furniture selected";
+
             $val1 = trim($this->data['height']);
             $val2 = trim($this->data['width']);
             $val3 = trim($this->data['length']);

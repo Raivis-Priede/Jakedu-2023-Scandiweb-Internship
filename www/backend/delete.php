@@ -6,7 +6,7 @@ if(isset($_POST['btn_delete'])){
     $all_sku = $_POST['selected'];
 
     if($all_sku == 0){
-        header('location:list.php');
+        header('location:/list.php');
     }
 
     $extract_sku = implode(', ', $all_sku);
@@ -21,7 +21,7 @@ if(isset($_POST['btn_delete'])){
 
     
     if($result){
-        header('location:list.php');
+        header('location:/list.php');
     }
     else{
         die(mysqli_error($conn));

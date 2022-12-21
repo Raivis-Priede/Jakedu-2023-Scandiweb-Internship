@@ -2,8 +2,8 @@
 // include 'config.php';
 // include 'connect.php';
 
-require('validate.php');
-include 'database.php';
+require('backend/validate.php');
+include 'backend/database.php';
 
 if(isset($_POST['submit'])){
   
@@ -42,8 +42,7 @@ if(isset($_POST['submit'])){
 
 }
 ?>
-
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -57,100 +56,116 @@ if(isset($_POST['submit'])){
 </head>
 <body>
 
+      <header>
+          <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
 
-        <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="collapsibleNavbar">
-                <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="list.php">List</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="add.php">Add</a>
-                </li>
-                </ul>
-            </div>  
-        </nav>
+              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                  <span class="navbar-toggler-icon"></span>
+              </button>
+
+              <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                  <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="list.php">List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add.php">Add</a>
+                    </li>
+                  </ul>
+              </div>
+
+          </nav>
+      </header>
+
+      <main>
+        <div class="container my-5">
         
-    <div class="container my-5">
-    
-        <div class="display-1 my-2 text-center" >
-               <h1>Add product</h1>
-        </div>
-        <div class="mb-3" id="#message" style="color: red;">
-          <?php if(!empty($errors)){
-                echo "Check your inputs";
-          } ?>
-        </div>  
-        <!-- Form Start -->
-        <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="#product_form">
-      <!-- Sku input  -->
-          <div class="mb-3">
-            <label for="sku" class="form-label">SKU</label>
-            <input type="text" class="form-control" id="sku"  aria-describedby="skuDesc" placeholder="Sku" name="sku" value="<?php echo htmlspecialchars($_POST['sku'])  ?? '' ?>" autocomplete="off">
-            <div id="skuDesc" class="form-text">Enter unique sku</div>
-            <div class="error" style="color: red;">
-                <?php echo ($errors['sku'] ?? '' )?>
+            <div class="display-1 my-2 text-center" >
+                  <div class="h1">Add product</div>
             </div>
-          </div>
-      <!-- Name input -->
-          <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
-            <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_POST['name'])  ?? '' ?>" autocomplete="off">
-            <div id="nameDesc" class="form-text">Enter product name</div>
-            <div class="error" style="color: red;">
-                <?php echo ($errors['name'] ?? '' )?>
-            </div>
-          </div>
-      <!-- Price input -->
-          <div class="mb-3">
-            <label for="price" class="form-label">Price</label>
-            <input type="text" class="form-control" id="price" value="<?php echo htmlspecialchars($_POST['price'])  ?? '' ?>" aria-describedby="priceDesc" placeholder="Price" name="price" autocomplete="off">
-            <div id="priceDesc" class="form-text">Enter product price</div>
-            <div class="error" style="color: red;">
-                <?php echo ($errors['price'] ?? '' )?>
-            </div>
-          </div>
-      <!-- Switch type -->
-          <div class="mb-3">
-            <label for="productType">Type</label>
-            <select class="form-group" name="productType" id="productType" >
-              <option value="dvd" selected>DVD</option>
-              <option value="book">Book</option>
-              <option value="furniture">Furniture</option>
-            </select>
-            <div class="error" style="color: red;">
-                <?php echo ($errors['type'] ?? '' )?>
-            </div>
-          </div>
-    <!-- Attributes -->
-          <div class="mb-3" id="attributes" >
-              <label for="size" >Size (Mb)</label>
-              <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size" autocomplete="off" value="">
-              <div id="sizeDesc" class="form-text">Enter dvd size</div>
-          </div>
 
-          <div class="error" style="color: red;">
-              <?php echo ($errors['size'] ?? '' )?>
-              <?php echo ($errors['weight'] ?? '' )?>
-              <?php echo ($errors['height'] ?? '' )?>
-              <?php echo ($errors['width'] ?? '' )?>
-              <?php echo ($errors['length'] ?? '' )?>
-          </div>
-        <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
-    </form>
+            <div class="mb-3" id="#message" style="color: red;">
+              <?php if(!empty($errors)){
+                    echo "Check your inputs";
+              } ?>
+            </div>  
 
-          
-      
-      
+            <!-- Form Start -->
+            <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="#product_form">
+          <!-- Sku input  -->
+              <div class="mb-3">
 
-    <!-- Form end -->   
-      <div class="mb-3">
-         <button type="" class="btn btn-secondary" style="float:right;" onclick="location.href = 'list.php';"> Cancel </button>
-      </div>     
-  </div>
+                <label for="sku" class="form-label">SKU</label>
+                <input type="text" class="form-control" id="sku"  aria-describedby="skuDesc" placeholder="Sku" name="sku" value="<?php echo htmlspecialchars($_POST['sku'])  ?? '' ?>" autocomplete="off">
+                <div id="skuDesc" class="form-text">Enter unique sku</div>
+                
+                <div class="error" style="color: red;">
+                    <?php echo ($errors['sku'] ?? '' )?>
+                </div>
+
+              </div>
+          <!-- Name input -->
+              <div class="mb-3">
+
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" aria-describedby="nameDesc" placeholder="Name" name="name" value="<?php echo htmlspecialchars($_POST['name'])  ?? '' ?>" autocomplete="off">
+                <div id="nameDesc" class="form-text">Enter product name</div>
+
+                <div class="error" style="color: red;">
+                    <?php echo ($errors['name'] ?? '' )?>
+                </div>
+
+              </div>
+          <!-- Price input -->
+              <div class="mb-3">
+
+                <label for="price" class="form-label">Price</label>
+                <input type="text" class="form-control" id="price" value="<?php echo htmlspecialchars($_POST['price'])  ?? '' ?>" aria-describedby="priceDesc" placeholder="Price" name="price" autocomplete="off">
+                <div id="priceDesc" class="form-text">Enter product price</div>
+
+                <div class="error" style="color: red;">
+                    <?php echo ($errors['price'] ?? '' )?>
+                </div>
+
+              </div>
+          <!-- Switch type -->
+              <div class="mb-3">
+
+                <label for="productType">Type</label>
+                <select class="form-group" name="productType" id="productType" >
+                  <option value="dvd" selected>DVD</option>
+                  <option value="book">Book</option>
+                  <option value="furniture">Furniture</option>
+                </select>
+
+                <div class="error" style="color: red;">
+                    <?php echo ($errors['type'] ?? '' )?>
+                </div>
+
+              </div>
+        <!-- Attributes -->
+              <div class="mb-3" id="attributes" >
+
+                  <label for="size" >Size (Mb)</label>
+                  <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size" autocomplete="off" value="">
+                  <div id="sizeDesc" class="form-text">Enter dvd size</div>
+              </div>
+
+              <div class="error" style="color: red;">
+                  <?php echo ($errors['size'] ?? '' )?>
+                  <?php echo ($errors['weight'] ?? '' )?>
+                  <?php echo ($errors['height'] ?? '' )?>
+                  <?php echo ($errors['width'] ?? '' )?>
+                  <?php echo ($errors['length'] ?? '' )?>
+              </div>
+
+            <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
+            <input type="button" class="btn btn-secondary" style="float:right;" onclick="location.href = '/list.php'" value="Cancel">
+        </form>
+        <!-- Form end -->    
+      </div>
+    </main>
+
 
   <script src="/js/add.js"></script>      
   

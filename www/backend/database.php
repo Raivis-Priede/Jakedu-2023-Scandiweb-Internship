@@ -22,7 +22,7 @@ class Database
         $result = mysqli_query($conn,$sql);
         if($result)
         {
-          header('location:list.php');
+          header('location:/list.php');
         }
         else
         {
@@ -46,29 +46,33 @@ class Database
                 $data = 
                 
                 '
+                
                     <div class="col">
-                        <div class="card" style="height:270px; width:200px;">
-                            <div class="card-body text-center">
+                        <div class="card text-white bg-dark mb-2" style="height:250px; width:200px;">
+                            <div class="card-body">
 
-                                <div class ="form-check-inline" style ="float:left;">
+                                <div class ="form-check-block text-left">
                                     <label class = "form-check-label">
                                         <input type="checkbox" class="form-check-input"  name="selected[]" value = '.$sku.'> 
                                     </label>
                                 </div> 
-                                <br>
-                                <h5 class="card-title">'.$sku.'</h5>
-                                <p class="card-text">'.$name.'</p>
-                                <p class="card-text">'.$price.'$</p>
-                                <p class="card-text">'.$type.'</p>
-                                <p class="card-text">'.$attributes.'</p>
+                                
+                            
+                                <div class="card-title text-center"> '.$sku.'</div>
+                                <div class="card-text text-center">'.$name.'</div>
+                                <div class="card-text text-center">'.$price.'</div>
+                                <div class="card-text text-center">'.$type.'</div>
+                                <div class="card-text text-center">'.$attributes.'</div>
                             </div>
                         </div>
                     </div>
-            ';
+                
+            ';  
 
             echo $data;
             
             }
         }
     }
+    
 }

@@ -1,8 +1,3 @@
-<?php
-
-//include 'connect.php';
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,40 +11,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>List</title>
 </head>
-<body>
+<body class="bg-secondary">
+    
+    <header>
+        <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
 
-    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="collapsibleNavbar">
-            <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="list.php">List</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="add.php">Add</a>
-            </li>
-            </ul>
-        </div>  
-    </nav>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-    <div class="container">
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="list.php">List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add.php">Add</a>
+                    </li>
+                </ul>
+            </div>  
 
-    <button class="btn btn-danger my-5" style="float:right;" type="submit" value="Delete" name="btn_delete" form="form" > Mass Delete </button>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container mt-3">
 
-    <form action="delete.php" method="POST" id="form">
+            <button class="btn btn-danger my-5" style="float:right;" type="submit" value="Delete" name="btn_delete" form="form" > Mass Delete </button>
+
+            <form action="backend/delete.php" method="POST" id="form">
+
+                <div class="row row-cols-1 row-cols-md-5 g-4">
+                    <?php
+                        require('backend/database.php');
+                        $db = new Database();
+                        $db->display();
+                    ?>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
 
 
-    <div class="row row-cols-1 row-cols-md-5 g-4">
-
-  <?php
-    require('database.php');
-    $db = new Database();
-    $db->display();
-  ?>
-           </div>
-           </form>
-    </div>
 </body>
 </html>
