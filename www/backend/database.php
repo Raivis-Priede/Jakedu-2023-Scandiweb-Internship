@@ -1,6 +1,4 @@
 <?php
-
-
 class Database
 {
     
@@ -57,7 +55,6 @@ class Database
                                     </label>
                                 </div> 
                                 
-                            
                                 <div class="card-title text-center"> '.$sku.'</div>
                                 <div class="card-text text-center">'.$name.'</div>
                                 <div class="card-text text-center">'.$price.'</div>
@@ -73,6 +70,14 @@ class Database
             
             }
         }
+    }
+
+    public function delete($id)
+    {
+        $conn = $this->connect();
+        $sql = "DELETE FROM `products`WHERE sku = '$id'";
+        $result = mysqli_query($conn, $sql);
+        return $result;
     }
     
 }

@@ -33,6 +33,7 @@ class Validate
     private function validateSku()
     {
         $val = trim($this->data['sku']);
+
         include 'config.php';
         include 'connect.php';
 

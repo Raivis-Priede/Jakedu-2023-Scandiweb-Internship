@@ -1,29 +1,23 @@
 <?php
-include 'config.php';
-include 'connect.php';
-
+include 'database.php';
 if(isset($_POST['btn_delete'])){
+    $db = new Database();
     $all_sku = $_POST['selected'];
 
     if($all_sku == 0){
         header('location:/list.php');
-    }
-
-    $extract_sku = implode(', ', $all_sku);
-    
-    
+    } 
 
     foreach($all_sku as $val)
     {
-        $sql = "DELETE FROM `products`where sku = '$val'";
-        $result = mysqli_query($conn, $sql);
+        $delete = $db->delete($val);
     }
 
     
-    if($result){
+    if($delete){
         header('location:/list.php');
     }
     else{
-        die(mysqli_error($conn));
+        die(mysqli_error($db->connect()));
     }
 }
