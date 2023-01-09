@@ -24,7 +24,7 @@ class Database
         }
         else
         {
-          die(mysqli_error($this->con));
+          die(mysqli_error($conn));
         }
     }
     public function display()
@@ -51,7 +51,7 @@ class Database
 
                                 <div class ="form-check-block text-left">
                                     <label class = "form-check-label">
-                                        <input type="checkbox" class="form-check-input"  name="selected[]" value = '.$sku.'> 
+                                        <input type="checkbox" class="delete-checkbox"  name="selected[]" value = '.$sku.'> 
                                     </label>
                                 </div> 
                                 

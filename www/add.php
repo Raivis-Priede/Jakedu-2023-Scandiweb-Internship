@@ -64,10 +64,10 @@ if(isset($_POST['submit'])){
               <div class="collapse navbar-collapse" id="collapsibleNavbar">
                   <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="list.php">List</a>
+                        <a class="nav-link" href="index.php">LIST</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="add.php">Add</a>
+                        <a class="nav-link" href="add.php">ADD</a>
                     </li>
                   </ul>
               </div>
@@ -89,7 +89,7 @@ if(isset($_POST['submit'])){
             </div>  
 
             <!-- Form Start -->
-        <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="#product_form">
+        <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="product_form">
 
                <!-- Sku input  -->
               <div class="mb-3">
