@@ -20,7 +20,7 @@ class Database
         $result = mysqli_query($conn,$sql);
         if($result)
         {
-          header('location:/list.php');
+          header('location:/index.php');
         }
         else
         {

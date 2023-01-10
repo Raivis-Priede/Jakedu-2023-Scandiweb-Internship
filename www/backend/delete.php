@@ -5,7 +5,7 @@ if(isset($_POST['btn_delete'])){
     $all_sku = $_POST['selected'];
 
     if($all_sku == 0){
-        header('location:/list.php');
+        header('location:/index.php');
     } 
 
     foreach($all_sku as $val)
@@ -15,7 +15,7 @@ if(isset($_POST['btn_delete'])){
 
     
     if($delete){
-        header('location:/list.php');
+        header('location:/index.php');
     }
     else{
         die(mysqli_error($db->connect()));

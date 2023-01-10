@@ -159,7 +159,7 @@ if(isset($_POST['submit'])){
               </div>
 
             <button type="submit" class="btn btn-primary"  value="Submit" name="submit">Submit</button>
-            <input type="button" class="btn btn-secondary" style="float:right;" onclick="location.href = '/list.php'" value="Cancel">
+            <input type="button" class="btn btn-secondary" style="float:right;" onclick="location.href = '/index.php'" value="Cancel">
         </form>
           <!-- Form end -->    
       </div>
