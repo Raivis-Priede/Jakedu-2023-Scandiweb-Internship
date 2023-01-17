@@ -6,25 +6,23 @@ $(document).ready(function(){
                 <label for="size">Size (Mb)</label>
                 <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc" placeholder="Size" autocomplete="off" value=""> 
                 <div id="sizeDesc" class="form-text">Enter dvd size</div>
-                
                 `);
                 break;
         
             case "book":
                 $('#attributes').html(`
-                <label for="weight">weight (Kg)</label>
+                <label for="weight">Weight (Kg)</label>
                 <input type="text" class="form-control" name="weight" id="weight" aria-describedby="weightDesc" placeholder="Weight" autocomplete="off" value="">
                 <div id="weightDesc" class="form-text">Enter books weight</div>
-                
                 `);
                 break;
             case "furniture":
                 $('#attributes').html(`
-                <label for="height">height (cm)</label>
+                <label for="height">Height (cm)</label>
                 <input type="text" class="form-control" name="height" id="height" aria-describedby="heightDesc" placeholder="Height" autocomplete="off" value="">
                 <div id="heightDesc" class="form-text">Enter furnitres height</div>
                 
-                <label for="width">width (cm)</label>
+                <label for="width">Width (cm)</label>
                 <input type="text" class="form-control" name="width" id="width" aria-describedby="widthDesc" placeholder="Width" autocomplete="off" value="">
                 <div id="widthDesc" class="form-text">Enter furnitres width</div>
                 
@@ -36,4 +34,14 @@ $(document).ready(function(){
                 break;
         }
     });
+
+
+
+
+
+
+
+
+
+    
 });

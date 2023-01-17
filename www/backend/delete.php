@@ -12,7 +12,6 @@ if(isset($_POST['btn_delete'])){
     {
         $delete = $db->delete($val);
     }
-
     
     if($delete){
         header('location:/index.php');

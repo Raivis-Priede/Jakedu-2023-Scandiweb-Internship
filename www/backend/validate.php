@@ -9,7 +9,6 @@ class Validate
     public function __construct($post_data)
     {
         $this->data = $post_data;
-        
     }
     //validate form
     public function validateForm()
@@ -21,11 +20,9 @@ class Validate
             }
         }
         
-
         $this->validateSku();
         $this->validateName();
         $this->validatePrice();
-        $this->validateType();
         $this->validateAttributes();
         return $this->errors;
     }
@@ -52,11 +49,11 @@ class Validate
 
         if(empty($val)){
             $this->addError('sku','SKU cannot be empty');
-        } else{
+        }
+        else{
             if(!preg_match('/^[a-zA-Z0-9]{4,12}$/', $val)){
                 $this->addError('sku',"SKU must be 4 - 12 chars & alphanumeric");
             }
-
         }
     }
     //validate name
@@ -65,7 +62,8 @@ class Validate
         $val = trim($this->data['name']);
         if(empty($val)){
             $this->addError('name','Name cannot be empty');
-        } else{
+        }
+        else{
             if(!preg_match('/^[a-zA-Z0-9]{1,30}$/', $val)){
                 $this->addError('name',"Name must be alphanumeric");
             }
@@ -78,21 +76,13 @@ class Validate
 
         if(empty($val)){
             $this->addError('price','Price cannot be empty');
-        } else{
+        }
+        else{
             if(!preg_match('/^[0-9]{1,30}$/', $val)){
                 $this->addError('price',"Price must be numeric");
             }
         }
 
-    }
-
-    
-    //validate type
-    private function validateType()
-    {
-        $val = trim($this->data['type']);
-
-        
     }
     //validate attributes
     private function validateAttributes()
@@ -101,25 +91,27 @@ class Validate
 
             $val = trim($this->data['size']);
 
-        if(empty($val)){
-            $this->addError('size','Size cannot be empty');
-        } else{
-            if(!preg_match('/^[0-9]{1,30}$/', $val)){
-                $this->addError('size',"Size must be numeric");
+            if(empty($val)){
+                $this->addError('size','Size cannot be empty');
             }
-        }
+            else{
+                if(!preg_match('/^[0-9]{1,30}$/', $val)){
+                    $this->addError('size',"Size must be numeric");
+                }
+            }
         }
         elseif($this->data['productType'] == 'book'){
 
             $val = trim($this->data['weight']);
 
-        if(empty($val)){
-            $this->addError('weight','Weight cannot be empty');
-        } else{
-            if(!preg_match('/^[0-9]{1,30}$/', $val)){
-                $this->addError('weight',"Weight must be numeric");
+            if(empty($val)){
+                $this->addError('weight','Weight cannot be empty');
             }
-        }
+            else{
+                if(!preg_match('/^[0-9]{1,30}$/', $val)){
+                    $this->addError('weight',"Weight must be numeric");
+                }
+            }
         }
         elseif($this->data['productType'] == 'furniture'){
 
@@ -127,30 +119,30 @@ class Validate
             $val2 = trim($this->data['width']);
             $val3 = trim($this->data['length']);
 
-        if(empty($val1)){
-            $this->addError('height','Height cannot be empty');
-        } else{
-            if(!preg_match('/^[0-9]{1,30}$/', $val1)){
-                $this->addError('height',"Height must be numeric");
+            if(empty($val1)){
+                $this->addError('height','Height cannot be empty');
             }
-        }
-        if(empty($val2)){
-            $this->addError('width','Width cannot be empty');
-        } else{
-            if(!preg_match('/^[0-9]{1,30}$/', $val2)){
-                $this->addError('width',"Width must be numeric");
+            else{
+                if(!preg_match('/^[0-9]{1,30}$/', $val1)){
+                    $this->addError('height',"Height must be numeric");
+                }
             }
-        }
-        if(empty($val3)){
-            $this->addError('length','Length cannot be empty');
-        } else{
-            if(!preg_match('/^[0-9]{1,30}$/', $val3)){
-                $this->addError('length',"Length must be numeric");
+            if(empty($val2)){
+                $this->addError('width','Width cannot be empty');
             }
-        }
-
-
-
+            else{
+                if(!preg_match('/^[0-9]{1,30}$/', $val2)){
+                    $this->addError('width',"Width must be numeric");
+                }
+            }
+            if(empty($val3)){
+                $this->addError('length','Length cannot be empty');
+            }
+            else{
+                if(!preg_match('/^[0-9]{1,30}$/', $val3)){
+                    $this->addError('length',"Length must be numeric");
+                }
+            }
         }
         
         
