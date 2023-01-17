@@ -231,12 +231,7 @@ $(document).ready(function(){
                 }
             });
         }
-
-        
         $('#submit-btn').attr('disabled','disabled');
-           
-
-        
     });
 
     $('input').on('input',function(e){
@@ -249,8 +244,4 @@ $(document).ready(function(){
             $('#submit-btn').attr('disabled','disabled')
         }
     });
-                    
-
-    
-
 })
