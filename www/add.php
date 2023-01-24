@@ -39,42 +39,31 @@ if(isset($_POST['submit'])){
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add</title>
   
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+  
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
-
+  <link rel="stylesheet" href="styles/style.css">
 </head>
 
 <body>
 
   <header>
-      <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="collapse navbar-collapse" id="navbarNav">
+      <nav class="navbar">
+          <div class="navbar-name">Product add</div>
               <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="index.php">LIST</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="add.php">ADD</a>
-                </li>
-              </ul>
-          </div>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php">LIST</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="add.php">ADD</a>
+                </li>
+
+              </ul>
       </nav>
   </header>
 
   <main>
-      <div class="container my-5 d-flex flex-column">
-        
-            <div class="display-1 my-2 text-center" >
-                  <div class="h1">Add product</div>
-            </div>
+      <div class="container">
 
             <div class="mb-3 text-danger" id="#message">
               <?php if(!empty($errors)){
@@ -123,7 +112,7 @@ if(isset($_POST['submit'])){
               <!-- Switch type -->
               <div class="mb-3">
 
-                <label for="productType">Type</label>
+                <label for="productType" class="form-label">Type:</label>
                 <select class="form-group" name="productType" id="productType" >
                   <option value="dvd" selected>DVD</option>
                   <option value="book">Book</option>
@@ -136,7 +125,7 @@ if(isset($_POST['submit'])){
               <!-- Attributes -->
               <div class="mb-3" id="attributes" >
 
-                  <label for="size" >Size (Mb)</label>
+                  <label for="size" class="form-label">Size (Mb)</label>
                   <input type="text" class="form-control" name="size" id="size" aria-describedby="sizeDesc"placeholder="Size" autocomplete="off" value="">
                   <div id="sizeDesc" class="form-text">Enter dvd size</div>
 
@@ -148,7 +137,7 @@ if(isset($_POST['submit'])){
               <div class="width-error-msg error text-danger"></div>
               <div class="length-error-msg error text-danger"></div>
               <!-- Submit and cancel buttons -->
-              <div class="d-flex justify-content-between">
+              <div class="btn-form">
                 <input type="submit" class="btn btn-primary allowed-submit"  value="Submit" name="submit" id="submit-btn" disabled="desabled">
                 <input type="button" class="btn btn-secondary" onclick="location.href = '/index.php'" value="Cancel">
               </div>

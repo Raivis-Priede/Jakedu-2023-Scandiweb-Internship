@@ -17,6 +17,6 @@ if(isset($_POST['btn_delete'])){
         header('location:/index.php');
     }
     else{
-        die(mysqli_error($db->connect()));
+        die();
     }
 }

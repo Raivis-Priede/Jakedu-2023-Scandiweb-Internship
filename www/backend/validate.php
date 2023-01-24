@@ -145,7 +145,6 @@ class Validate
             }
         }
         
-        
     }
     //
     private function addError($key, $val)
