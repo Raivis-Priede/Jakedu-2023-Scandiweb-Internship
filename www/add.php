@@ -1,6 +1,6 @@
 <?php
 require('backend/validate.php');
-include 'backend/database.php';
+require ('backend/database.php');
 
 if(isset($_POST['submit'])){
   
@@ -38,8 +38,6 @@ if(isset($_POST['submit'])){
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add</title>
-  
-  
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
   <link rel="stylesheet" href="styles/style.css">
 </head>
@@ -52,10 +50,10 @@ if(isset($_POST['submit'])){
               <ul class="navbar-nav">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php">LIST</a>
+                    <a class="nav-link" href="/">LIST</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="add.php">ADD</a>
+                    <a class="nav-link" href="/add">ADD</a>
                 </li>
 
               </ul>
@@ -72,7 +70,7 @@ if(isset($_POST['submit'])){
             </div>  
 
             <!-- Form Start -->
-        <form method="post" action="<?=$_SERVER['PHP_SELF'];?>" id="product_form">
+        <form method="post" action="/add" id="product_form">
 
                <!-- Sku input  -->
               <div class="mb-3">
@@ -139,7 +137,7 @@ if(isset($_POST['submit'])){
               <!-- Submit and cancel buttons -->
               <div class="btn-form">
                 <input type="submit" class="btn btn-primary allowed-submit"  value="Submit" name="submit" id="submit-btn" disabled="desabled">
-                <input type="button" class="btn btn-secondary" onclick="location.href = '/index.php'" value="Cancel">
+                <input type="button" class="btn btn-secondary" onclick="location.href = '/'" value="Cancel">
               </div>
         </form>
           <!-- Form end -->    

@@ -19,7 +19,6 @@ class Validate
                 return;
             }
         }
-        
         $this->validateSku();
         $this->validateName();
         $this->validatePrice();
@@ -30,22 +29,18 @@ class Validate
     private function validateSku()
     {
         $val = trim($this->data['sku']);
+        
+        // include 'database.php';
+        // $db = new Database();
+        // $conn = $db->connect();
+        // $sql = $conn->prepare("SELECT sku FROM `products` WHERE sku = ?");
+        
+        // $sql->execute([$val]);
+        // $result = $sql->rowCount();
+        // if($result > 0){
+        //     $this->addError('sku',"SKU already exists");
+        // }
 
-        include 'config.php';
-        include 'connect.php';
-
-        $sql = "SELECT sku FROM `products`";
-        $result = mysqli_query($conn,$sql);
-        if($result){
-
-            while($row = mysqli_fetch_assoc($result)){
-                $sku = $row['sku'];
-                if($sku == $val)
-                {
-                    $this->addError('sku',"SKU already exists");
-                }
-            }
-        }
 
         if(empty($val)){
             $this->addError('sku','SKU cannot be empty');

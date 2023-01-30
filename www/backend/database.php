@@ -16,12 +16,10 @@ class Database
     }
     public function insert($sku, $name,$price, $type, $attribute)
     {
-        
         $conn = $this->connect();
         $sql = $conn->prepare("INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attribute')");
         $sql->execute();
-        header('location:/index.php');
-
+        header('location:/');
     }
     public function display()
     {
@@ -51,11 +49,11 @@ class Database
                             </label>
                         </div> 
                         
-                        <div class="card-title text-center"> '.$sku.'</div>
-                        <div class="card-text text-center">'.$name.'</div>
-                        <div class="card-text text-center">'.$price.'</div>
-                        <div class="card-text text-center">'.$type.'</div>
-                        <div class="card-text text-center">'.$attributes.'</div>
+                        <div class="card-title"> '.$sku.'</div>
+                        <div class="card-text">'.$name.'</div>
+                        <div class="card-text">'.$price.'</div>
+                        <div class="card-text">'.$type.'</div>
+                        <div class="card-text">'.$attributes.'</div>
                     </div>
 
             </div>

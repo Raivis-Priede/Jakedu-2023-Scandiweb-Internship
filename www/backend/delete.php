@@ -5,7 +5,7 @@ if(isset($_POST['btn_delete'])){
     $all_sku = $_POST['selected'];
 
     if($all_sku == 0){
-        header('location:/index.php');
+        header('location:/');
     } 
 
     foreach($all_sku as $val)
@@ -14,7 +14,7 @@ if(isset($_POST['btn_delete'])){
     }
     
     if($delete){
-        header('location:/index.php');
+        header('location:/');
     }
     else{
         die();
