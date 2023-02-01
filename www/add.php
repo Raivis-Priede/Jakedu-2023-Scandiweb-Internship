@@ -1,7 +1,5 @@
 <?php
 require('backend/validate.php');
-require ('backend/database.php');
-
 if(isset($_POST['submit'])){
   
   $validation = new Validate($_POST);
@@ -24,7 +22,7 @@ if(isset($_POST['submit'])){
       case "furniture":
         $attribute = $_POST['height'] . " x " . $_POST['width'] . " x " . $_POST['length'] . " cm"; 
     }
-       
+    require_once('backend/database.php');
     $db = new Database();
     $db->insert($sku,$name,$price,$type,$attribute);
     

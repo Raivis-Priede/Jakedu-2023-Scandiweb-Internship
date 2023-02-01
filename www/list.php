@@ -17,6 +17,9 @@
               <ul class="navbar-nav">
 
                 <li class="nav-item">
+                    <button class="nav-link" id="select_all"> SELECT ALL </button>
+                </li>
+                <li class="nav-item" id="delete-btn">
                     <button class="nav-link" type="submit" value="Delete" name="btn_delete" form="form" id="delete-product-btn" > MASS DELETE </button>
                 </li>
                 <li class="nav-item">
@@ -42,5 +45,9 @@
             </form>
         </div>
     </main>
+
+    <script src="js/list.js"></script>
+
 </body>
 </html>
+

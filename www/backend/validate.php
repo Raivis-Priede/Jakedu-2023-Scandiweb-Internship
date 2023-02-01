@@ -1,7 +1,7 @@
 <?php
-
 class Validate
 {
+    
     private $data;
     private $errors = [];
     private static $fields = ['sku','name','price','productType'];
@@ -30,17 +30,14 @@ class Validate
     {
         $val = trim($this->data['sku']);
         
-        // include 'database.php';
-        // $db = new Database();
-        // $conn = $db->connect();
-        // $sql = $conn->prepare("SELECT sku FROM `products` WHERE sku = ?");
+        include 'connect.php';
+        $sql = $con->prepare("SELECT sku FROM `products` WHERE sku = ?");
+        $sql->execute([$val]);
+        $result = $sql->rowCount();
         
-        // $sql->execute([$val]);
-        // $result = $sql->rowCount();
-        // if($result > 0){
-        //     $this->addError('sku',"SKU already exists");
-        // }
-
+        if($result > 0){
+             $this->addError('sku',"SKU already exists");
+        }
 
         if(empty($val)){
             $this->addError('sku','SKU cannot be empty');

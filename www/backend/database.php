@@ -1,8 +1,6 @@
 <?php
 class Database
 {
-    
-    
     public function connect()
     {
         include 'config.php';
@@ -62,8 +60,7 @@ class Database
 
         echo $data;
         
-        }
-        
+        } 
     }
 
     public function delete($id)
