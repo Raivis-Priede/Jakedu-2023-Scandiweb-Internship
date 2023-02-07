@@ -7,7 +7,6 @@ if(isset($_POST['btn_delete'])){
     if($all_sku == 0){
         header('location:/');
     } 
-
     foreach($all_sku as $val)
     {
         $delete = $db->delete($val);

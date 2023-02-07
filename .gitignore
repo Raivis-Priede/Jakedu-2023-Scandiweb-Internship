@@ -3,6 +3,9 @@
 # Learn more about .gitignore:
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
+www/backend/config.php
+www/styles/style.css
+www/styles/style.css.map
 phpmyadmin
 # Node artifact files
 node_modules/

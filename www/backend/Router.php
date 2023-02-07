@@ -1,11 +1,10 @@
 <?php
 class Router {
     private $routes = array();
-
+    
     public function addRoute($regex, $callback) {
         $this->routes[$regex] = $callback;
     }
-
     public function route($url) {
         foreach ($this->routes as $regex => $callback) {
             if (preg_match($regex, $url, $matches)) {

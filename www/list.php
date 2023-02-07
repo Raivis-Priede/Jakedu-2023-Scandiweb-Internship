@@ -10,29 +10,25 @@
 </head>
 
 <body class="bg-list">
-    
-<header>
-      <nav class="navbar">
-          <div class="navbar-name">Product list</div>
-              <ul class="navbar-nav">
-
-                <li class="nav-item">
-                    <button class="nav-link" id="select_all"> SELECT ALL </button>
-                </li>
-                <li class="nav-item" id="delete-btn">
-                    <button class="nav-link" type="submit" value="Delete" name="btn_delete" form="form" id="delete-product-btn" > MASS DELETE </button>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href='/add'>ADD</a>
-                </li>
-
-              </ul>
-      </nav>
-  </header>
-    
-    <main>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-name">Product list</div>
+                <ul class="navbar-nav-list">
+                    <li class="nav-item">
+                        <button class="nav-link" id="select_all"> SELECT ALL </button>
+                    </li>
+                    <li class="nav-item" id="delete-btn">
+                        <button class="nav-link" type="submit" value="Delete" name="btn_delete" form="form" id="delete-product-btn" > MASS DELETE </button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href='/add'>ADD</a>
+                    </li>
+                </ul>
+        </nav>
+    </header>
+    <main class="main">
         <div class="container">
-            <div class="d-flex">
+            <div>
             </div>
             <form action="backend/delete.php" method="POST" id="form">
                 <div class="card-display">
@@ -45,9 +41,17 @@
             </form>
         </div>
     </main>
+    <footer class="footer">
+        <div class="footer-text">Scandiweb Test assignment</div>    
+
+        <div class="mr-3">
+            <input class="checkbox-theme-switch" type="checkbox" id="mode">
+            <label for="mode" class="checkbox-container"></label> 
+        </div>
+    </footer>
 
     <script src="js/list.js"></script>
-
+    <script src="js/themeSwitch.js"></script>
 </body>
 </html>
 

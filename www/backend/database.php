@@ -4,8 +4,9 @@ class Database
     public function connect()
     {
         include 'config.php';
+        $dsn = "mysql:host=".dbhost.";dbname=".dbname;
         try{
-            $con = new PDO('mysql:host=localhost;dbname=scandiweb',dbuser,dbpassword);
+            $con = new PDO($dsn,dbuser,dbpassword);
             $con->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
             return $con;
         } catch(PDOException $e) {
@@ -32,37 +33,26 @@ class Database
             $price = $row['price'];
             $type = $row['type'];
             $attributes = $row['attributes'];
-            
             $data = 
-            
             '
-            
             <div class="card">
-                
                     <div class="card-body">
-
-                        <div class ="">
+                        <div>
                             <label class = "form-check-label">
                                 <input type="checkbox" class="delete-checkbox"  name="selected[]" value = '.$sku.'> 
                             </label>
-                        </div> 
-                        
+                        </div>
                         <div class="card-title"> '.$sku.'</div>
                         <div class="card-text">'.$name.'</div>
-                        <div class="card-text">'.$price.'</div>
+                        <div class="card-text">'.$price.' $</div>
                         <div class="card-text">'.$type.'</div>
                         <div class="card-text">'.$attributes.'</div>
                     </div>
-
             </div>
-            
         ';  
-
         echo $data;
-        
         } 
     }
-
     public function delete($id)
     {
         $conn = $this->connect();
@@ -70,5 +60,4 @@ class Database
         $sql->execute();
         return $sql;
     }
-    
 }

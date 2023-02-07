@@ -1,4 +1,5 @@
 $(document).ready(function(){
+    //select all
     var state = false; // desecelted
     if($('.delete-checkbox').length){
         $('#select_all').prop('disabled', false);

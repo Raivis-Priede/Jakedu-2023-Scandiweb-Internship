@@ -1,7 +1,6 @@
 <?php
 class Validate
-{
-    
+{  
     private $data;
     private $errors = [];
     private static $fields = ['sku','name','price','productType'];
@@ -30,15 +29,16 @@ class Validate
     {
         $val = trim($this->data['sku']);
         
-        include 'connect.php';
-        $sql = $con->prepare("SELECT sku FROM `products` WHERE sku = ?");
+        require_once 'database.php';
+        $db = new Database();
+        $conn = $db->connect();
+        $sql = $conn->prepare("SELECT sku FROM `products` WHERE sku = ?");
         $sql->execute([$val]);
         $result = $sql->rowCount();
         
         if($result > 0){
              $this->addError('sku',"SKU already exists");
         }
-
         if(empty($val)){
             $this->addError('sku','SKU cannot be empty');
         }
@@ -74,7 +74,6 @@ class Validate
                 $this->addError('price',"Price must be numeric");
             }
         }
-
     }
     //validate attributes
     private function validateAttributes()
@@ -136,7 +135,6 @@ class Validate
                 }
             }
         }
-        
     }
     //
     private function addError($key, $val)

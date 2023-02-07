@@ -25,7 +25,6 @@ if(isset($_POST['submit'])){
     require_once('backend/database.php');
     $db = new Database();
     $db->insert($sku,$name,$price,$type,$attribute);
-    
   }
 }
 ?>
@@ -39,37 +38,29 @@ if(isset($_POST['submit'])){
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
   <link rel="stylesheet" href="styles/style.css">
 </head>
-
-<body>
-
+<body class="bg-add">
   <header>
       <nav class="navbar">
           <div class="navbar-name">Product add</div>
-              <ul class="navbar-nav">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="/">LIST</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/add">ADD</a>
-                </li>
-
+              <ul class="navbar-nav-add">
+                  <li class="nav-item">
+                      <a class="nav-link" href="/">LIST</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="/add">ADD</a>
+                  </li>
               </ul>
       </nav>
   </header>
-
-  <main>
+  <main class="main">
       <div class="container">
-
             <div class="mb-3 text-danger" id="#message">
               <?php if(!empty($errors)){
                     echo "Check your inputs";
               } ?>
             </div>  
-
             <!-- Form Start -->
         <form method="post" action="/add" id="product_form">
-
                <!-- Sku input  -->
               <div class="mb-3">
 
@@ -134,16 +125,23 @@ if(isset($_POST['submit'])){
               <div class="length-error-msg error text-danger"></div>
               <!-- Submit and cancel buttons -->
               <div class="btn-form">
-                <input type="submit" class="btn btn-primary allowed-submit"  value="Submit" name="submit" id="submit-btn" disabled="desabled">
+                <input type="submit" class="btn btn-primary allowed-submit"  value="Save" name="submit" id="submit-btn" disabled="desabled">
                 <input type="button" class="btn btn-secondary" onclick="location.href = '/'" value="Cancel">
               </div>
         </form>
           <!-- Form end -->    
       </div>
   </main>
+  <footer class="footer">
+      <div class="footer-text">Scandiweb Test assignment</div>
+      <div class="mr-3">
+        <input class="checkbox-theme-switch" type="checkbox" id="mode">
+        <label for="mode" class="checkbox-container"></label> 
+      </div>
+  </footer>
 
   <script src="js/add.js"></script>
   <script src="js/validate.js"></script>      
-
+  <script src="js/themeSwitch.js"></script>
 </body>
 </html>

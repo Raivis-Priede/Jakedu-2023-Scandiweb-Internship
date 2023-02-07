@@ -1,8 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Roboto&display=swap');
 
-$bg-navbar:rgb(24, 21, 21);
-$text-white: white;
+$bg-navbar:#181515;
+
+$text-color-primary: #ffffff;
+$text-color-secondary: #000000;
+
+$bg-color-primary: #e3b5b5;
+$bg-color-secondary: #353737;
 
 *{
     box-sizing: border-box;
@@ -15,7 +20,7 @@ $text-white: white;
 li, a{
     font-family: 'Montserrat', sans-serif;
     font-size: 20px;
-    color: $text-white;
+    color: $text-color-primary;
     text-decoration: none;
     text-align: center;
 }
@@ -28,27 +33,37 @@ li, a{
     align-items: center;
     
 }
-.navbar-nav{
+.navbar-nav-add{
+    list-style: none;
+    padding: 10px 0;
+}
+.navbar-nav-list{
     list-style: none;
 }
-.navbar-nav li{
+.navbar-nav-add li{
     display: inline-block;
-    padding: 10px;
+}
+.navbar-nav-list li{
+    display: inline-block;
 }
 
 .navbar-name{
     font-family: 'Montserrat', sans-serif;
     font-size: 20px;
-    color: $text-white;
+    color: #ffffff;
     padding-left: 1.5rem;
     margin-right: auto;
 }
 .nav-item{
+    padding: 0;
     cursor: pointer;
     margin-left: -5px;
 }
 .nav-item:hover{
-    background-color: rgb(38, 45, 45);
+    background-color: #262d2d;
+}
+.nav-item a:hover{
+    background-color: #262d2d;
 }
 .nav-item a{
     padding: 10px 20px;
@@ -59,8 +74,9 @@ li, a{
     background:none;
     border: none;
     color: white;
-    padding: 0 20px;
+    padding: 10px 20px;
 }
+
 
 //form
 
@@ -95,29 +111,32 @@ input[type=text]{
     -o-transition: all 0.30s ease-in-out;
     outline: none;
     padding: 0.65rem 0.75rem;
-    border: 1px solid #c9c2c2c6;
+    border: 2px solid #161414;
+    background-color: var(--color-bg-form-input);
+    color: var(--color-text);
 }
 input:focus{
-    box-shadow: 0 0 5px rgba(81, 203, 238, 1);
+    box-shadow: 0 0 5px #51cbee;
     padding: 0.65rem 0.75rem;
-    border: 1px solid rgba(81, 203, 238, 1);
+    border: 1px solid #51cbee;
 }
 
 
 //form label
 .form-label{
     font-family: 'Montserrat', sans-serif;
-    font-weight: 900;
     font-size: 18px;
+    color: var(--color-text);
 }
 
 //form desc
 .form-text{
-    color: gray;
+    color: #ffffffb4;
 }
 
 .mb-3{
     margin-bottom: 2rem;
+   
 }
 .text-danger{
     font-size: 15px;
@@ -126,8 +145,14 @@ input:focus{
 // form option select
 
 .form-group{
+    -webkit-transition: all 0.30s ease-in-out;
+    -moz-transition: all 0.30s ease-in-out;
+    -ms-transition: all 0.30s ease-in-out;
+    -o-transition: all 0.30s ease-in-out;
     font-size: 15px;
-    border-radius: 5px;
+    border: 2px solid #121212;
+    background-color: var(--color-bg-form-input);
+    color: var(--color-text);
 }
 
 // Buttons
@@ -169,25 +194,28 @@ input:focus{
 .btn:focus { 
   background-color: #16437E;
   color: #ffffff;
+  padding: 0px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .btn:active {
   background: #09223b;
-  color: rgb(255, 255, 255, .7);
+  color: #ffffffb3;
 }
 
 .btn:disabled { 
   cursor: not-allowed;
-  background: rgba(0, 0, 0, 0.223);
-  color: rgba(0, 0, 0, 0.682);
+  background: #00000039;
+  color: #000000ae;
 }
 .btn-secondary{
-    background-color: #272424;
+    background-color: #000000;
 }
 .btn-secondary:hover,
 .btn-secondary:focus{
-    background-color: #353737;
-    color: #ffffff;
+    background-color: #00000072;
+    color: #ffffffa7;
 }
 
 //cards
@@ -231,23 +259,26 @@ input:focus{
     }
 }
 .card{
+    -webkit-transition: all 0.30s ease-in-out;
+    -moz-transition: all 0.30s ease-in-out;
+    -ms-transition: all 0.30s ease-in-out;
+    -o-transition: all 0.30s ease-in-out;
     border-radius: 7PX;
     margin-top: 1rem;
-    border-top: 9px solid rgb(0, 0, 0);
-    background-color: #232020;
+    border-top: 9px solid #000000;
+    background-color: var(--color-bg-cards);
 }
-
-// Cards styling and text inside card style
+ 
+// Card styling and text inside card style
 .card-body{
-    
+    border: 3px solid #000000;
     padding: 10px 12px;
-    
     padding-bottom: 25px;
     word-wrap: break-word;
     word-break: break-all;
 }
 .card-title{
-    color: #ffffff;
+    color: var(--color-text);
     text-align: center;
     font-weight: 800;
     font-size: 18px;
@@ -256,10 +287,102 @@ input:focus{
 .card-text{
     text-align: center;
     margin-bottom: 4px;
-    color: #ffffff;
+    color: var(--color-text);
 }
 //list page
 
 .bg-list{
-    background-color: #353737;
+    -webkit-transition: all 0.30s ease-in-out;
+    -moz-transition: all 0.30s ease-in-out;
+    -ms-transition: all 0.30s ease-in-out;
+    -o-transition: all 0.30s ease-in-out;
+    background-color: var(--color-bg);
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+.bg-add{
+    -webkit-transition: all 0.30s ease-in-out;
+    -moz-transition: all 0.30s ease-in-out;
+    -ms-transition: all 0.30s ease-in-out;
+    -o-transition: all 0.30s ease-in-out;
+    background-color: var(--color-bg);
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+//footer
+
+.footer{
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 1rem;
+    border-top: 2px solid #000000;
+}
+.footer-text{ 
+    display: flex;
+    margin-top: auto;
+    color: var(--color-text);
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 13px;
+}
+.main{
+    flex: 1;
+}
+.checkbox-theme-switch{
+    height: 0;
+    width: 0;
+    visibility: hidden;
+}
+.checkbox-container{
+    cursor: pointer;
+    text-indent: -9999px;
+    width: 80px;
+    height: 40px;
+    background: #7a7878;
+    display: block;
+    border-radius: 100px;
+    position: relative;
+}
+.checkbox-container:after{
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 29px;
+    height: 29px;
+    background: #fff;
+    border-radius: 90px;
+    transition: 0.3s;
+}
+.checkbox-theme-switch:checked + .checkbox-container{
+    background: #1a1a1a;
+}
+
+.checkbox-theme-switch:checked + .checkbox-container:after{
+    left: calc(100% - 5px);
+    transform: translateX(-100%);
+}
+.checkbox-container:after:active{
+    width: 130px; 
+}
+.mr-3{
+    margin-right: 3rem;
+}
+
+//everything for switching
+:root, 
+:root.light{
+    --color-bg: #ffffff;
+    --color-text: #000000;
+    --color-bg-form-input: #ffffff;
+    --color-bg-cards: #ffffff;
+}
+:root.dark{
+    --color-bg: #353737;
+    --color-text: #ffffff;
+    --color-bg-form-input: #221e1e;
+    --color-bg-cards:#232020;
 }
