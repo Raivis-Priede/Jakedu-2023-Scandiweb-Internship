@@ -17,7 +17,7 @@ $bg-color-secondary: #353737;
 
 }
 
-li, a{
+.nav-link{
     font-family: 'Montserrat', sans-serif;
     font-size: 20px;
     color: $text-color-primary;
@@ -317,7 +317,7 @@ input:focus{
     display: flex;
     justify-content: space-around;
     padding-bottom: 1rem;
-    border-top: 2px solid #000000;
+    border-top: 4px solid #000000;
 }
 .footer-text{ 
     display: flex;
@@ -331,55 +331,34 @@ input:focus{
 .main{
     flex: 1;
 }
-.checkbox-theme-switch{
-    height: 0;
-    width: 0;
-    visibility: hidden;
-}
-.checkbox-container{
-    cursor: pointer;
-    text-indent: -9999px;
-    width: 80px;
-    height: 40px;
-    background: #7a7878;
-    display: block;
-    border-radius: 100px;
-    position: relative;
-}
-.checkbox-container:after{
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 29px;
-    height: 29px;
-    background: #fff;
-    border-radius: 90px;
-    transition: 0.3s;
-}
-.checkbox-theme-switch:checked + .checkbox-container{
-    background: #1a1a1a;
-}
 
-.checkbox-theme-switch:checked + .checkbox-container:after{
-    left: calc(100% - 5px);
-    transform: translateX(-100%);
-}
-.checkbox-container:after:active{
-    width: 130px; 
-}
 .mr-3{
     margin-right: 3rem;
 }
+//404 page
+
+.error-title{
+    display: flex;
+    justify-content: center;
+    padding-top: 5rem;
+    font-size: 40px;
+    color: var(--color-text);
+}
+.error-link-container{
+    display: flex;
+    justify-content: center;
+}
+.error-link{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    text-decoration: underline;
+    text-align: center;
+    color: #118aec
+}
+
 
 //everything for switching
 :root, 
-:root.light{
-    --color-bg: #ffffff;
-    --color-text: #000000;
-    --color-bg-form-input: #ffffff;
-    --color-bg-cards: #ffffff;
-}
 :root.dark{
     --color-bg: #353737;
     --color-text: #ffffff;

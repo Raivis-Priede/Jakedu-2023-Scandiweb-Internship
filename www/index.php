@@ -1,5 +1,5 @@
 <?php
-require_once 'backend/Router.php';
+include "Autoload.php";
 
 $router = new Router();
 

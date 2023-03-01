@@ -33,7 +33,6 @@
             <form action="backend/delete.php" method="POST" id="form">
                 <div class="card-display">
                     <?php
-                        require('backend/database.php');
                         $db = new Database();
                         $db->display();
                     ?>
@@ -43,15 +42,9 @@
     </main>
     <footer class="footer">
         <div class="footer-text">Scandiweb Test assignment</div>    
-
-        <div class="mr-3">
-            <input class="checkbox-theme-switch" type="checkbox" id="mode">
-            <label for="mode" class="checkbox-container"></label> 
-        </div>
     </footer>
 
     <script src="js/list.js"></script>
-    <script src="js/themeSwitch.js"></script>
 </body>
 </html>
 
