@@ -16,7 +16,7 @@ class Database
     public function insert($sku, $name,$price, $type, $attribute)
     {
         $conn = $this->connect();
-        $sql = $conn->prepare("INSERT INTO `products` (sku,name,price,type,attributes) VALUES('$sku','$name','$price','$type','$attribute')");
+        $sql = $conn->prepare("INSERT INTO `products` (sku,name,price,type,attribute) VALUES('$sku','$name','$price','$type','$attribute')");
         $sql->execute();
         header('location:/');
     }
@@ -59,5 +59,12 @@ class Database
         $sql = $conn->prepare("DELETE FROM `products`WHERE sku = '$id'");
         $sql->execute();
         return $sql;
+    }
+
+    public function getAllProducts()
+    {
+        $conn = $this->connect();
+        $sol = "SELECT * FROM products";
+        // $stmt = 
     }
 }

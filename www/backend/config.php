@@ -1,5 +1,5 @@
 <?php
-    define('dbuser', 'root');
-    define('dbpassword', 'root');
+    define('dbuser', 'neon');
+    define('dbpassword', 'neon');
     define('dbname', 'scandiweb');
     define('dbhost', 'localhost');
