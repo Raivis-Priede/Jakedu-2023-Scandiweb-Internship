@@ -35,4 +35,38 @@ $(document).ready(function(){
             $("#delete-btn").hide();
         }
       });
+
+
+     //fetching data from php
+     fetch('/backend/fetchdata.php')
+     .then(response=>response.json())
+     .then(data => {
+        data.forEach(product => {
+           const sku = product.sku;
+           const name = product.name;
+           const price = product.price;
+           const type = product.type;
+           const attribute = product.attribute; 
+           const dataHtml = `
+           <div class="card">
+                    <div class="card-body">
+                        <div>
+                            <label class = "form-check-label">
+                                <input type="checkbox" class="delete-checkbox"  name="selected[]" value="${sku}"> 
+                            </label>
+                        </div>
+                        <div class="card-title">${sku}</div>
+                        <div class="card-text">${name}</div>
+                        <div class="card-text">${price} $</div>
+                        <div class="card-text">${type}</div>
+                        <div class="card-text">${attribute}</div>
+                    </div>
+            </div>
+           `;
+           document.getElementById("productList").insertAdjacentHTML('beforeend',dataHtml);
+
+        });
+     })
+     .catch(error => console.error(error));
+      
 });

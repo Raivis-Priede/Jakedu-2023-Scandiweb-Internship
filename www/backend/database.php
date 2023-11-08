@@ -64,7 +64,10 @@ class Database
     public function getAllProducts()
     {
         $conn = $this->connect();
-        $sol = "SELECT * FROM products";
-        // $stmt = 
+        $sql = "SELECT * FROM `products`";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $result;
     }
 }
