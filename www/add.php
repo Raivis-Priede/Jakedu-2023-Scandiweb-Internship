@@ -22,7 +22,18 @@ if(isset($_POST['submit'])){
         $attribute = round($_POST['height'],2) . " x " . round($_POST['width'],2) . " x " . round($_POST['length'],2) . " cm"; 
     }
     $db = new Database();
-    $db->insert($sku,$name,$price,$type,$attribute);
+
+    $db->setSku($sku);
+    $db->setName($name);
+    $db->setPrice($price);
+    $db->setType($type);
+    $db->setAttribute($attribute);
+    
+    $db->insert();
+
+  }
+  else{
+    header("Refresh:0");
   }
   
 }

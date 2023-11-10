@@ -316,7 +316,6 @@ input:focus{
 .footer{
     display: flex;
     justify-content: space-around;
-    padding-bottom: 1rem;
     border-top: 4px solid #000000;
 }
 .footer-text{ 
@@ -326,7 +325,8 @@ input:focus{
     font-size: 14px;
     margin-left: auto;
     margin-right: auto;
-    padding-bottom: 13px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
 }
 .main{
     flex: 1;

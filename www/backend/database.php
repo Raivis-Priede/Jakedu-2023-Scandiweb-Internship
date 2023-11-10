@@ -13,45 +13,71 @@ class Database
             echo "connnection failed: " . $e->getMessage();
         }
     }
-    public function insert($sku, $name,$price, $type, $attribute)
+    //Setter and getters
+
+    //sku
+    public function setSku($sku)
+    {
+        $this->sku = $sku;
+    }
+
+    public function getSku()
+    {
+        return $this->sku;
+    }
+    //name
+    public function setName($name)
+    {
+        $this->name = $name;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+    //price
+    public function setPrice($price)
+    {
+        $this->price = $price;
+    }
+
+    public function getPrice()
+    {
+        return $this->price;
+    }
+    //type
+    public function setType($type)
+    {
+        $this->type = $type;
+    }
+    
+    public function getType()
+    {
+        return $this->type;
+    }
+    //attribute
+    public function setAttribute($attribute)
+    {
+        $this->attribute = $attribute;
+    }
+    public function getAttribute()
+    {
+        return $this->attribute;
+    }
+
+    // End of setters and getters
+
+    public function insert()
     {
         $conn = $this->connect();
-        $sql = $conn->prepare("INSERT INTO `products` (sku,name,price,type,attribute) VALUES('$sku','$name','$price','$type','$attribute')");
+        $sql = $conn->prepare("INSERT INTO `products` (sku,name,price,type,attribute) VALUES(:sku, :name, :price, :type, :attribute)");
+        $sql->bindParam(':sku', $this->sku);
+        $sql->bindParam(':name', $this->name);
+        $sql->bindParam(':price', $this->price);
+        $sql->bindParam(':type', $this->type);
+        $sql->bindParam(':attribute', $this->attribute);
         $sql->execute();
         header('location:/');
-    }
-    public function display()
-    {
-        $conn = $this->connect();
-        $sql="SELECT * from `products`";
-        $query = $conn->prepare($sql);
-        $query->execute();
-
-        while($row = $query->fetch()){
-            $sku = $row['sku'];
-            $name = $row['name'];
-            $price = $row['price'];
-            $type = $row['type'];
-            $attributes = $row['attributes'];
-            $data = 
-            '
-            <div class="card">
-                    <div class="card-body">
-                        <div>
-                            <label class = "form-check-label">
-                                <input type="checkbox" class="delete-checkbox"  name="selected[]" value = '.$sku.'> 
-                            </label>
-                        </div>
-                        <div class="card-title"> '.$sku.'</div>
-                        <div class="card-text">'.$name.'</div>
-                        <div class="card-text">'.$price.' $</div>
-                        <div class="card-text">'.$type.'</div>
-                        <div class="card-text">'.$attributes.'</div>
-                    </div>
-            </div>
-        ';  
-        echo $data;
-        } 
     }
     public function delete($id)
     {
@@ -59,15 +85,5 @@ class Database
         $sql = $conn->prepare("DELETE FROM `products`WHERE sku = '$id'");
         $sql->execute();
         return $sql;
-    }
-
-    public function getAllProducts()
-    {
-        $conn = $this->connect();
-        $sql = "SELECT * FROM `products`";
-        $stmt = $conn->prepare($sql);
-        $stmt->execute();
-        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        return $result;
     }
 }

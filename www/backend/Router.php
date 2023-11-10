@@ -15,7 +15,7 @@ class Router {
         }
         if (!preg_match($regex, $url, $matches)) {
             http_response_code(404);
-            require "404.php";
+            require "views/404_view.html";
             die();
         }
     }
