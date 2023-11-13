@@ -18,7 +18,7 @@ Vagrant.configure("2") do |config|
   # boxes will only be checked for updates when the user runs
   # `vagrant box outdated`. This is not recommended.
   # config.vm.box_check_update = false
-  config.ssh.private_key_path = "C:/Users/pried/Desktop/Html project/jakedu-2023/.vagrant/machines/default/virtualbox/private_key"
+  # config.ssh.private_key_path = "C:/Users/pried/Desktop/Html project/jakedu-2023/.vagrant/machines/default/virtualbox/private_key"
 
   # Create a forwarded port mapping which allows access to a specific port
   # within the machine from a port on the host machine. In the example below,
@@ -72,8 +72,6 @@ Vagrant.configure("2") do |config|
   # Enable provisioning with a shell script. Additional provisioners such as
   # Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
   # documentation for more information about their specific syntax and use.
-  # config.vm.provision "shell", inline: <<-SHELL
-  #   apt-get update
-  #   apt-get install -y apache2
-  # SHELL
+  config.vm.provision "shell", path:"provisioning.sh"
+    
 end

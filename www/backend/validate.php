@@ -144,4 +144,5 @@ class Validate
     {
         $this->errors[$key] = $val;
     }
+    
 }

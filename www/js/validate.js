@@ -1,4 +1,26 @@
 $(document).ready(function(){
+
+    $('#product_form').submit(function(event){
+        console.log("Button clicked");
+        event.preventDefault();
+        const formData = new FormData(event.target);
+
+        // Decoding php validation
+        fetch('add.php', {
+            method: 'POST',
+            body: formData,
+        })
+        .then(response => response.json())
+        .then(errors => {
+            console.log(errors); // Log the actual errors returned from the server
+            
+        })
+        .catch(error => console.error(error));
+    });
+    
+    
+
+    //validation 
     var requiredErrors;
 //SKU validation
     $('#sku').on('input',function(){

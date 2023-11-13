@@ -28,12 +28,14 @@ if(isset($_POST['submit'])){
     $db->setPrice($price);
     $db->setType($type);
     $db->setAttribute($attribute);
-    
+
     $db->insert();
 
   }
   else{
     header("Refresh:0");
+    // echo json_encode($errors);
+    // exit;
   }
   
 }
