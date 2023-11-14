@@ -1,0 +1,7 @@
+FROM nginx:stable-alpine
+
+ARG DOCKERFILE_DIR
+
+RUN apk update && apk add busybox-extras
+
+COPY $DOCKERFILE_DIR/default.conf /etc/nginx/conf.d/

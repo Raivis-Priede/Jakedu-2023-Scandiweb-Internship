@@ -1,3 +1,7 @@
+create database scandiweb;
+
+use scandiweb;
+
 
 
 CREATE TABLE `products` (
@@ -9,4 +13,5 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 
-INSERT INTO `products` (sku,name,price,type,attributes) VALUES('121','dvd','10.99','dvd','$120b')
+INSERT INTO `products` (sku,name,price,type,attribute) VALUES('121','dvd','10.99','dvd','20');
+INSERT INTO `products` (sku,name,price,type,attribute) VALUES('3214','Shrek','25.99','dvd','120');

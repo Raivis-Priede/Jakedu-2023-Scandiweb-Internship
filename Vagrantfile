@@ -51,7 +51,7 @@ Vagrant.configure("2") do |config|
   # by making sure your Vagrantfile isn't accessable to the vagrant box.
   # If you use this you may want to enable additional shared subfolders as
   # shown above.
-  config.vm.synced_folder "./www", "/vagrant_data"
+  config.vm.synced_folder "./", "/vagrant_data"
 
 
   # Provider-specific configuration so you can fine-tune various
@@ -72,6 +72,6 @@ Vagrant.configure("2") do |config|
   # Enable provisioning with a shell script. Additional provisioners such as
   # Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
   # documentation for more information about their specific syntax and use.
-  config.vm.provision "shell", path:"provisioning.sh"
+  config.vm.provision "shell", path:"deployment/development/provisioning.sh"
     
 end

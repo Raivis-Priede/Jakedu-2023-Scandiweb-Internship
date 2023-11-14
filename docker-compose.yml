@@ -1,0 +1,53 @@
+services:
+  web:
+    build: 
+      context: .
+      dockerfile: deployment/development/docker/nginx/DockerFile
+      args:
+        - DOCKERFILE_DIR=deployment/development/docker/nginx
+    networks:
+      - app
+    ports:
+      - 80:80
+    volumes:
+      - ./www:/var/www
+
+  php:
+    build: 
+      context: .
+      dockerfile: deployment/development/docker/php/DockerFile
+      args:
+        - DOCKERFILE_DIR=deployment/development/docker/php
+    networks:
+      - app
+    ports:
+      - 9000:9000
+    volumes:
+      - ./www:/var/www
+
+  db:
+    build: 
+      context: .
+      dockerfile: deployment/development/docker/mysql/DockerFile
+      args:
+        - DOCKERFILE_DIR=deployment/development/docker/mysql
+    networks:
+      - app
+    ports:
+      - 3306:3306
+    volumes:
+      - db:/var/lib/mysql
+    environment:
+      - MYSQL_DATABASE=scandiweb
+      - MYSQL_ROOT_USER=root      
+      - MYSQL_ROOT_PASSWORD=root
+
+    
+
+
+networks:
+  app:
+    driver: bridge
+
+volumes:
+  db:
