@@ -1,5 +1,5 @@
 <?php
-include 'database.php';
+include 'Database.php';
 if(isset($_POST['btn_delete'])){
     $db = new Database();
     $all_sku = $_POST['selected'];

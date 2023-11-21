@@ -1,17 +1,40 @@
 <?php
 class Database
 {
+// maybe chaning it from using connect to using constructor with pdo as a needed component
+//otherwise you wont be able to use all the rest of the functions
+
     public function connect()
     {
-        include 'config.php';
-        $dsn = "mysql:host=".dbhost.";dbname=".dbname;
         try{
+            include 'config.php';
+            $dsn = "mysql:host=".dbhost.";dbname=".dbname;
             $con = new PDO($dsn,dbuser,dbpassword);
             $con->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
             return $con;
-        } catch(PDOException $e) {
-            echo "connnection failed: " . $e->getMessage();
+        } catch(Exception $exception) {
+            (new Logger )->saveException($exception); //for developers
+            (new Response)->withMessage("Server error. Can't connect to database"); //for client side
+
+
+
         }
+    }
+    public function  fetchAll() :array
+    {
+        try {
+            $conn = $this->connect();
+            $sql = "SELECT * FROM productss";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result;
+        }catch (Exception $exception){
+            (new Logger )->saveException($exception); //for devs
+            (new Response)->withMessage("Server error. Can't read products"); //for clients
+        }
+        return [];
+
     }
     //Setter and getters
 

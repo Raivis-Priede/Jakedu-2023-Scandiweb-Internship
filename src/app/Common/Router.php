@@ -1,5 +1,6 @@
 <?php
-class Router {
+class Router
+{
     private $routes = array();
     
     public function addRoute($regex, $callback) {

@@ -10,7 +10,7 @@ services:
     ports:
       - 80:80
     volumes:
-      - ./www:/var/www
+      - ./src:/var/www
 
   php:
     build: 
@@ -22,8 +22,8 @@ services:
       - app
     ports:
       - 9000:9000
-    volumes:
-      - ./www:/var/www
+    # volumes:
+      # - ./www:/var/www
 
   db:
     build: 

@@ -29,7 +29,7 @@ class Validate
     {
         $val = trim($this->data['sku']);
         
-        require_once 'database.php';
+        require_once 'Database.php';
         $db = new Database();
         $conn = $db->connect();
         $sql = $conn->prepare("SELECT sku FROM `products` WHERE sku = ?");
