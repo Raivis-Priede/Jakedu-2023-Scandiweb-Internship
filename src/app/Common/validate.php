@@ -1,4 +1,7 @@
 <?php
+
+use Model\Database;
+
 class Validate
 {  
     private $data;

@@ -2,9 +2,10 @@
 namespace Common;
 class Response
 {
-    public function withMessage(string $message): void
+    public function withMessage(string $message): self
     {
         $_SESSION["reponse"] = $message;
+        return $this;
     }
     public function message(): ?string
     {
@@ -13,4 +14,9 @@ class Response
 
         return $message;
     }
+    public function redirect(string $url): void
+    {
+        header("location: ". $url);
+    }
+
 }

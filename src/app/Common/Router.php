@@ -1,23 +1,44 @@
 <?php
+namespace Common;
+use Controller\PageNotFoundController;
+use Controller\Product\CreateController;
+use Controller\Product\ListController;
+use Controller\Product\SaveController;
+
 class Router
 {
-    private $routes = array();
-    
-    public function addRoute($regex, $callback) {
-        $this->routes[$regex] = $callback;
+    protected array $routes;
+    private App $app;
+
+    public function __construct(App  $app)
+    {
+
+        $this->app = $app;
     }
-    public function route($url) {
-        foreach ($this->routes as $regex => $callback) {
-            if (preg_match($regex, $url, $matches)) {
-                array_shift($matches);
-                call_user_func_array($callback, $matches);
-                return;
-            }
+
+    public function get(string $url, string $controllerClass)
+    {
+        $this->routes["get"][$url] = $controllerClass;
+    }
+    public function post(string $url, string $controllerClass)
+    {
+        $this->routes["post"][$url] = $controllerClass;
+    }
+    public function dispatch(): Controller
+    {
+        $page = $_SERVER["REQUEST_URI"] ?? null;
+        $getRoute = $this->routes["get"][$page] ?? null;
+        $postRoute = $this->routes["post"][$page] ?? null;
+
+        if(!$getRoute && !$postRoute){
+            return $this->app->get(PageNotFoundController::class);
         }
-        if (!preg_match($regex, $url, $matches)) {
-            http_response_code(404);
-            require "views/404_view.html";
-            die();
+        if($_SERVER["REQUEST_METHOD"] == "GET"){
+            return $this->app->get($this->routes["get"][$page]);
+        }
+        if($_SERVER["REQUEST_METHOD"] == "POST"){
+            return $this->app->get(["post"][$page]);
         }
     }
 }
+

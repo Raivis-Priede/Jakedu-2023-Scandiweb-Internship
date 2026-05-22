@@ -1,40 +1,48 @@
 <?php
-class Database
+
+namespace Model;
+
+use Common\Logger;
+use Common\Response;
+use Exception;
+use PDO;
+
+class Database implements DatabaseRepository
 {
 // maybe chaning it from using connect to using constructor with pdo as a needed component
 //otherwise you wont be able to use all the rest of the functions
 
+
     public function connect()
     {
-        try{
+        try {
             include 'config.php';
-            $dsn = "mysql:host=".dbhost.";dbname=".dbname;
-            $con = new PDO($dsn,dbuser,dbpassword);
-            $con->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+            $dsn = "mysql:host=" . dbhost . ";dbname=" . dbname;
+            $con = new PDO($dsn, dbuser, dbpassword);
+            $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             return $con;
-        } catch(Exception $exception) {
-            (new Logger )->saveException($exception); //for developers
+        } catch (Exception $exception) {
+            (new Logger)->saveException($exception); //for developers
             (new Response)->withMessage("Server error. Can't connect to database"); //for client side
-
 
 
         }
     }
-    public function  fetchAll() :array
+
+    public function fetchAll(): array
     {
         try {
             $conn = $this->connect();
-            $sql = "SELECT * FROM productss";
+            $sql = "SELECT * FROM products";
             $stmt = $conn->prepare($sql);
             $stmt->execute();
             $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
             return $result;
-        }catch (Exception $exception){
-            (new Logger )->saveException($exception); //for devs
+        } catch (Exception $exception) {
+            (new Logger)->saveException($exception); //for devs
             (new Response)->withMessage("Server error. Can't read products"); //for clients
         }
         return [];
-
     }
     //Setter and getters
 
@@ -48,6 +56,7 @@ class Database
     {
         return $this->sku;
     }
+
     //name
     public function setName($name)
     {
@@ -58,6 +67,7 @@ class Database
     {
         return $this->name;
     }
+
     //price
     public function setPrice($price)
     {
@@ -68,21 +78,24 @@ class Database
     {
         return $this->price;
     }
+
     //type
     public function setType($type)
     {
         $this->type = $type;
     }
-    
+
     public function getType()
     {
         return $this->type;
     }
+
     //attribute
     public function setAttribute($attribute)
     {
         $this->attribute = $attribute;
     }
+
     public function getAttribute()
     {
         return $this->attribute;
@@ -102,6 +115,7 @@ class Database
         $sql->execute();
         header('location:/');
     }
+
     public function delete($id)
     {
         $conn = $this->connect();

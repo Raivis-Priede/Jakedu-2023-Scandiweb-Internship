@@ -1,4 +1,7 @@
 <?php
+
+use Model\Database;
+
 include 'Database.php';
 if(isset($_POST['btn_delete'])){
     $db = new Database();

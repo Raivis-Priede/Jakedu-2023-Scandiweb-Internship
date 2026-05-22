@@ -1,7 +1,12 @@
 <?php
-require_once "app/Database.php";
-require_once "app/Common/Response.php";
-require_once "app/Common/Logger.php";
+use Common\App;
+use Common\Response;
+use Common\Router;
+use Common\Template;
+use Controller\PageNotFoundController;
+use Controller\Product\CreateController;
+use Controller\Product\ListController;
+use Model\Database;
 
 const DS = DIRECTORY_SEPARATOR;
 const BASE_PATH = __DIR__;
@@ -9,9 +14,57 @@ const   LOCALES_PATH = BASE_PATH. DS . "locales";
 const   APP_PATH = BASE_PATH. DS . "app";
 
 include "Autoload.php";
+    //app container with dependencies
+    $app = new App;
 
-var_dump(new Common\Response);
+    $app->register(Database::class, function (){
+        return new Database;
+    });
+    $app->register(Template::class, function ($app){
+        return new Template($app->get(Response::class));
+    });
+    $app->register(Response::class, function (){
+        return new Response;
+    });
+    $app->register(Router::class, function ($app){
+        return new Router($app);
+    });
+    $app->register(ListController::class, function ($app){
+        return new ListController($app->get(Database::class),$app->get(Template::class));
+    });
+    $app->register(CreateController::class, function ($app){
+        return new CreateController($app->get(Template::class));
+    });
+    $app->register(PageNotFoundController::class, function ($app){
+        return new PageNotFoundController($app->get(Template::class));
+    });
 
+    $router = $app->get(Router::class);
+    $router->get("/", ListController::class);
+    $router->get("/product/create", CreateController::class);
+    $router->get("/product/create", CreateController::class);
+
+    echo $router->dispatch()->execute();
+
+///**
+// * @var ListController $listController;
+// */
+//
+//    $listController = $app->get(ListController::class);
+//    $listController->execute();
+
+
+//    $router->get("/product/save", SaveController::class);
+//    $router->get("/product/create", CreateController::class);
+
+
+//var_dump(new Common\Response);
+
+//    require_once "routes.php";
+
+
+//$db = new Database();
+//var_dump($db->fetchAll());
 
 
 exit();

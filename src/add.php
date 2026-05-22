@@ -1,4 +1,7 @@
 <?php
+
+use Model\Database;
+
 if(isset($_POST['submit'])){
   
   $validation = new Validate($_POST);
